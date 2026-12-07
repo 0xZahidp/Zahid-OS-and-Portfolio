@@ -11,7 +11,6 @@ import {
   LinkedInIcon,
   TelegramIcon,
 } from '@/components/ui/Icons';
-import { PremiumFlipButton } from '@/components/ui/PremiumFlipButton';
 
 interface ProfileHeaderProps {
   profile: Profile;
@@ -61,10 +60,10 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
   return (
     <section className="grid items-center lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-14">
       <div className="min-w-0">
-      {/* Top Row: Small Squircle Avatar + Name & Availability Chip */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3.5">
-          <div className="relative size-14 sm:size-16 rounded-xl border border-line bg-surface-2 overflow-hidden shadow-xs ring-1 ring-black/5 dark:ring-white/10 shrink-0">
+      {/* 1. Name & Identity Row: Avatar + Name + Availability Chip */}
+      <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="relative size-12 sm:size-15 rounded-xl border border-line bg-surface-2 overflow-hidden shadow-xs ring-1 ring-black/5 dark:ring-white/10 shrink-0">
             <Image
               src={profile.avatar_url || '/images/avatar.webp'}
               alt={profile.full_name}
@@ -74,36 +73,32 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
               className="size-full object-cover"
             />
           </div>
-          <div>
-            <div className="text-sm font-semibold tracking-tight text-text">
+          <div className="min-w-0">
+            <div className="text-sm sm:text-base font-semibold tracking-tight text-text break-words">
               {profile.full_name}
             </div>
-            <div className="text-xs font-mono text-muted">
+            <div className="text-xs font-mono text-muted truncate">
               @{profile.username || '0xZahidp'}
             </div>
           </div>
         </div>
 
-        {/* Availability Chip: New Natural Phrase (NOT "Open to new conversations") */}
-        <div
+        {/* Availability Chip */}
+        <button
+          type="button"
           onClick={handleContactAction}
-          className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3 py-1 text-xs font-medium text-accent hover:bg-accent/15 transition-colors cursor-pointer select-none"
+          className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1.5 min-h-9 text-xs font-medium text-accent hover:bg-accent/15 transition-colors cursor-pointer select-none text-left"
         >
           <span className="relative flex size-2 shrink-0" aria-hidden="true">
             <span className="absolute inline-flex size-full rounded-full bg-accent opacity-75 motion-safe:animate-ping" />
             <span className="relative inline-flex size-2 rounded-full bg-accent" />
           </span>
           <span>Available for select freelance &amp; full-time roles</span>
-        </div>
+        </button>
       </div>
 
-      {/* Large Bold Headline (Current one-line bio as headline) */}
-      <h1 className="mt-6 text-balance text-[clamp(2rem,5vw,3.8rem)] font-bold tracking-[-0.045em] text-text leading-[1.08]">
-        {profile.headline}
-      </h1>
-
-      {/* Roles Line & Location */}
-      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs sm:text-sm text-muted">
+      {/* Roles & Location (Identity context) */}
+      <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs sm:text-sm text-muted">
         <div className="inline-flex flex-wrap items-center gap-1.5">
           <Briefcase className="size-3.5 text-muted shrink-0" />
           {roles.map((role, idx) => (
@@ -115,7 +110,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                   href={role.company_url || '#'}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-text underline decoration-line hover:decoration-accent transition-colors"
+                  className="font-medium text-text underline decoration-line-strong underline-offset-2 hover:text-accent hover:decoration-accent transition-colors"
                 >
                   {role.company}
                 </a>
@@ -132,31 +127,36 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
         </div>
       </div>
 
-      {/* Actions Row: Two Buttons + Zahid OS + Inline Social Icons */}
-      <div className="mt-7 flex flex-wrap items-center justify-between gap-4 pt-2">
-        {/* Buttons: "View work", "Get in touch", and "Zahid OS" */}
-        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+      {/* 2. Large Bold Headline with deliberate measure */}
+      <h1 className="mt-5 sm:mt-6 max-w-[18ch] sm:max-w-[22ch] text-balance text-[1.625rem] leading-[1.15] sm:text-[2.35rem] sm:leading-[1.1] lg:text-[3.35rem] lg:leading-[1.06] font-bold tracking-[-0.035em] text-text break-words">
+        {profile.headline}
+      </h1>
+
+      {/* 3. Actions Row: View work (Primary #A43F1B) + Get in touch (Secondary) + Zahid OS */}
+      <div className="mt-6 sm:mt-7 flex flex-wrap items-center justify-between gap-4 pt-1">
+        <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={handleScrollToWork}
-            className="inline-flex items-center bg-[#a43f1b] text-white min-h-11 px-4 rounded-xl text-xs sm:text-sm font-semibold gap-1.5 cursor-pointer"
+            className="inline-flex items-center justify-center bg-[#A43F1B] hover:bg-[#8A3314] active:scale-[0.98] text-white min-h-11 px-5 rounded-xl text-sm font-semibold gap-2 shadow-xs border border-transparent dark:border-white/15 transition-all cursor-pointer"
           >
             <span>View work</span>
-            <ArrowDown className="size-3.5" />
+            <ArrowDown className="size-4" />
           </button>
 
-          <PremiumFlipButton
-            textOne="Get in touch"
-            textTwo="Let's build →"
+          <button
+            type="button"
             onClick={handleContactAction}
-            size="sm"
-          />
+            className="inline-flex items-center justify-center min-h-11 px-5 rounded-xl border border-line-strong bg-surface hover:border-accent/60 hover:bg-surface-2 active:scale-[0.98] text-sm font-semibold text-text transition-all cursor-pointer"
+          >
+            <span>Get in touch</span>
+          </button>
 
           <Link
             href="/os"
-            className="inline-flex items-center gap-1.5 min-h-11 px-3.5 rounded-xl border border-line bg-surface-2/50 hover:border-accent/50 hover:bg-surface-2 text-xs sm:text-sm font-medium text-text transition-all"
+            className="inline-flex items-center justify-center gap-1.5 min-h-11 px-4 rounded-xl border border-line bg-surface-2/60 hover:border-accent/60 hover:bg-surface-2 text-sm font-medium text-text transition-all"
           >
-            <Terminal className="size-3.5 text-accent" />
+            <Terminal className="size-4 text-accent" />
             <span>Zahid OS</span>
           </Link>
         </div>
@@ -202,39 +202,51 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
         </div>
       </div>
       </div>
-      {/* Proof-of-Work Metrics Strip */}
-      <div className="mt-6 grid grid-cols-3 divide-x divide-white/20 rounded-2xl bg-[#193c34] text-[#fff9ee] p-3 sm:p-5 lg:mt-0 lg:grid-cols-1 lg:divide-x-0 lg:divide-y lg:px-7">
-        <div className="min-w-0 px-2 py-2 lg:px-0 lg:py-4">
-          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#d1ded4]">
-            <TrendingUp className="hidden sm:block size-3.5 text-[#edbd86] shrink-0" />
-            <span className="break-words">Web3 Scale</span>
+      {/* 4. Proof-of-Work Metrics Panel (#193C34 Deep Forest Green) */}
+      <div
+        aria-label="Key milestones and stats"
+        className="mt-6 flex flex-col divide-y divide-white/15 rounded-2xl bg-[#193C34] text-[#FFFDF8] px-4 py-2 sm:grid sm:grid-cols-3 sm:divide-y-0 sm:divide-x sm:p-5 lg:mt-0 lg:grid-cols-1 lg:divide-x-0 lg:divide-y lg:px-6 lg:py-4 shadow-sm border border-black/10 dark:border-white/10"
+      >
+        <div className="min-w-0 flex items-center justify-between gap-3 py-3 sm:block sm:px-3 sm:py-1 lg:px-0 lg:py-4">
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 text-xs font-medium text-[#D7E6DF]">
+              <TrendingUp className="size-3.5 text-[#F4C08A] shrink-0" />
+              <span>Web3 Scale</span>
+            </div>
+            <p className="mt-0.5 text-xs text-[#C6DBD1] sm:hidden">Users at NexGami</p>
           </div>
-          <p className="mt-1 font-mono text-base sm:text-2xl font-bold tracking-tight  tabular-nums">
+          <p className="font-mono text-xl sm:mt-1.5 sm:text-2xl font-bold tracking-tight text-[#FFFDF8] tabular-nums shrink-0">
             500K+
           </p>
-          <p className="text-[11px] text-[#d1ded4] break-words">Users at NexGami</p>
+          <p className="hidden sm:block mt-0.5 text-xs text-[#C6DBD1]">Users at NexGami</p>
         </div>
 
-        <div className="min-w-0 px-2 py-2 lg:px-0 lg:py-4">
-          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#d1ded4]">
-            <Sparkles className="hidden sm:block size-3.5 text-[#edbd86] shrink-0" />
-            <span className="break-words">Capital Raised</span>
+        <div className="min-w-0 flex items-center justify-between gap-3 py-3 sm:block sm:px-3 sm:py-1 lg:px-0 lg:py-4">
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 text-xs font-medium text-[#D7E6DF]">
+              <Sparkles className="size-3.5 text-[#F4C08A] shrink-0" />
+              <span>Capital Raised</span>
+            </div>
+            <p className="mt-0.5 text-xs text-[#C6DBD1] sm:hidden">Ecosystem &amp; Growth</p>
           </div>
-          <p className="mt-1 font-mono text-base sm:text-2xl font-bold tracking-tight  tabular-nums">
+          <p className="font-mono text-xl sm:mt-1.5 sm:text-2xl font-bold tracking-tight text-[#FFFDF8] tabular-nums shrink-0">
             $5M+
           </p>
-          <p className="text-[11px] text-[#d1ded4] break-words">Ecosystem &amp; Growth</p>
+          <p className="hidden sm:block mt-0.5 text-xs text-[#C6DBD1]">Ecosystem &amp; Growth</p>
         </div>
 
-        <div className="min-w-0 px-2 py-2 lg:px-0 lg:py-4">
-          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#d1ded4]">
-            <Code2 className="hidden sm:block size-3.5 text-[#edbd86] shrink-0" />
-            <span className="break-words">Builder Stack</span>
+        <div className="min-w-0 flex items-center justify-between gap-3 py-3 sm:block sm:px-3 sm:py-1 lg:px-0 lg:py-4">
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 text-xs font-medium text-[#D7E6DF]">
+              <Code2 className="size-3.5 text-[#F4C08A] shrink-0" />
+              <span>Builder Stack</span>
+            </div>
+            <p className="mt-0.5 text-xs text-[#C6DBD1] sm:hidden">Next.js · Web3 · AI</p>
           </div>
-          <p className="mt-1 font-mono text-base sm:text-2xl font-bold tracking-tight  tabular-nums">
+          <p className="font-mono text-lg sm:mt-1.5 sm:text-2xl font-bold tracking-tight text-[#FFFDF8] shrink-0">
             Full-Stack
           </p>
-          <p className="text-[11px] text-[#d1ded4] break-words">Next.js · Web3 · AI</p>
+          <p className="hidden sm:block mt-0.5 text-xs text-[#C6DBD1]">Next.js · Web3 · AI</p>
         </div>
       </div>
 

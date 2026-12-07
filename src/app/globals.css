@@ -43,23 +43,23 @@
 }
 
 :root {
-  /* Crisp Light Mode (Warm White & Copper) */
-  --bg: #ffffff;        /* Pure crisp white page background - no beige */
-  --surface: #faf8f6;   /* Clean subtle warm surface */
-  --surface-2: #f4f0ec; /* Elevated / hover surfaces */
-  --surface-3: #eee9e3; /* Nested chips & wells */
-  --text: #1c1917;      /* Primary headings & body text (high contrast) */
-  --muted: #57534e;     /* Secondary text, metadata, captions */
-  --border: #e7e5e4;    /* Subtle hairline borders & dividers */
+  /* Quietly Futuristic Editorial Palette (Warm Ivory, Ink, Burnt Orange & Forest Green) */
+  --bg: #f7f4ee;        /* Warm ivory page background */
+  --surface: #fdfbf7;   /* Crisp elevated card surface */
+  --surface-2: #efeae0; /* Subtle warm interactive surface */
+  --surface-3: #e6e0d3; /* Nested chips & wells */
+  --text: #202521;      /* Deep ink primary headings & body text (high contrast) */
+  --muted: #525a54;     /* Readable secondary text, metadata, captions */
+  --border: #ded8cc;    /* Subtle hairline borders & dividers */
   --line: var(--border);
-  --line-strong: #d6d3d1;
-  --accent: #b45309;    /* Deep copper — primary buttons, active states, links */
-  --accent-hover: #92400e;
-  --accent-light: #fef3c7;
+  --line-strong: #c9c1b3;
+  --accent: #a43f1b;    /* Burnt orange — primary buttons, active states, links */
+  --accent-hover: #8a3314;
+  --accent-light: #f9ebe4;
 
   --ink: var(--text);
   --ink-2: var(--muted);
-  --ink-3: #78716c;
+  --ink-3: #6a726c;
   --link: var(--accent);
 
   /* Warm Copper Brand Ramp */
@@ -85,23 +85,23 @@
 }
 
 [data-theme="dark"], .dark {
-  /* Near-Black & Muted Amber Copper (Dark Mode) */
-  --bg: #09090b;        /* Near-black page background */
-  --surface: #141417;   /* Elevated dark cards & panels */
-  --surface-2: #1c1c21; /* Subtle elevated / hover surfaces */
-  --surface-3: #26262d; /* Nested chips & wells */
-  --text: #f4f4f5;      /* Soft crisp off-white primary text */
-  --muted: #a1a1aa;     /* Muted secondary text */
-  --border: #27272a;    /* Subtle dark hairline borders */
+  /* Deep Forest-Charcoal & Warm Terracotta (Dark Mode) */
+  --bg: #0d100e;        /* Deep ink-charcoal page background */
+  --surface: #141916;   /* Elevated dark cards & panels */
+  --surface-2: #1c231f; /* Subtle elevated / hover surfaces */
+  --surface-3: #252e29; /* Nested chips & wells */
+  --text: #f4f1ea;      /* Warm ivory off-white primary text */
+  --muted: #a3ada6;     /* Muted secondary text */
+  --border: #28322c;    /* Subtle dark hairline borders */
   --line: var(--border);
-  --line-strong: #3f3f46;
-  --accent: #e5a93c;    /* Muted amber — primary buttons, active states, links */
-  --accent-hover: #f59e0b;
-  --accent-light: #2e2312;
+  --line-strong: #3a4740;
+  --accent: #f08c5b;    /* High-contrast warm terracotta for dark mode links, icons & focus */
+  --accent-hover: #f5a37a;
+  --accent-light: #2e1a12;
 
   --ink: var(--text);
   --ink-2: var(--muted);
-  --ink-3: #71717a;
+  --ink-3: #7c8780;
   --link: var(--accent);
 
   /* Brand Amber Palette (Dark Mode) */
@@ -151,6 +151,28 @@ body {
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* High-contrast keyboard focus indicator in Light & Dark modes */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Fluid Typography Scale */

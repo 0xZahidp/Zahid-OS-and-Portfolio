@@ -1,22 +1,43 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X, ArrowUpRight, Star, Layers, Sparkles } from 'lucide-react';
 import { Project } from '@/types/profile';
 import { GitHubIcon } from '@/components/ui/Icons';
+import type { ProjectMediaKind } from './ProjectsSection';
+import { isValidHttpUrl } from './ProjectsSection';
 
 interface ProjectDetailModalProps {
   project: Project | null;
+  mediaKind?: ProjectMediaKind;
   onClose: () => void;
-  renderProjectIcon: (project: Project) => React.ReactNode;
+}
+
+function getInitials(title: string): string {
+  return (
+    title
+      .trim()
+      .split(/\s+/)
+      .map((w) => w[0])
+      .join('')
+      .slice(0, 2)
+      .toUpperCase() || 'P'
+  );
 }
 
 export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
   project,
+  mediaKind = 'unknown',
   onClose,
-  renderProjectIcon,
 }) => {
+  const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [project?.id, project?.image_url]);
+
   useEffect(() => {
     if (!project) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -29,6 +50,9 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
   const badgeText =
     project?.highlightBadge ||
     ((project as unknown as Record<string, unknown> | null)?.highlight_badge as string | undefined);
+  const imageUrl = project?.image_url?.trim() || '';
+  const hasImage = Boolean(imageUrl) && !imgError && mediaKind !== 'error';
+  const isScreenshot = hasImage && mediaKind === 'screenshot';
 
   return (
     <AnimatePresence>
@@ -53,7 +77,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             className="relative w-full max-w-xl rounded-3xl border border-line bg-surface text-text shadow-2xl overflow-hidden my-auto"
           >
             {/* Header Strip */}
-            <div className="relative p-6 border-b border-line bg-surface-2/40 overflow-hidden">
+            <div className="relative p-5 sm:p-6 border-b border-line bg-surface-2/40 overflow-hidden">
               <div
                 className="absolute inset-0 opacity-35 [background-image:radial-gradient(var(--border)_1px,transparent_1px)] [background-size:14px_14px] pointer-events-none"
                 aria-hidden="true"
@@ -67,21 +91,43 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Close project details"
-                className="absolute top-4 right-4 z-20 size-8 rounded-xl border border-line bg-surface text-muted hover:text-text hover:bg-surface-2 grid place-items-center transition-colors cursor-pointer"
+                className="absolute top-4 right-4 z-20 size-10 rounded-xl border border-line bg-surface text-muted hover:text-text hover:bg-surface-2 grid place-items-center transition-colors cursor-pointer"
               >
                 <X className="size-4" />
               </button>
 
-              <div className="relative z-10 flex items-start gap-4 pr-10">
-                <div className="scale-110 origin-top-left">{renderProjectIcon(project)}</div>
+              <div className="relative z-10 flex items-start gap-3.5 pr-12">
+                {!isScreenshot && (
+                  hasImage ? (
+                    <div className="relative size-12 rounded-xl overflow-hidden flex items-center justify-center shrink-0 border border-line bg-surface-2">
+                      <Image
+                        src={imageUrl}
+                        alt={project.title}
+                        fill
+                        sizes="48px"
+                        className="object-contain p-1.5"
+                        unoptimized
+                        onError={() => setImgError(true)}
+                      />
+                    </div>
+                  ) : (
+                    <div className="size-12 rounded-xl bg-surface-2 border border-line grid place-items-center text-text font-bold text-sm shrink-0">
+                      {getInitials(project.title)}
+                    </div>
+                  )
+                )}
+
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 id="project-modal-title" className="text-lg sm:text-xl font-bold tracking-tight text-text">
+                    <h2
+                      id="project-modal-title"
+                      className="text-lg sm:text-xl font-bold tracking-tight text-text break-words"
+                    >
                       {project.title}
                     </h2>
                     {badgeText && (
                       <span className="inline-flex items-center gap-1 rounded-full bg-accent/10 border border-accent/25 px-2.5 py-0.5 text-[11px] font-medium text-accent">
-                        <Sparkles className="size-3" />
+                        <Sparkles className="size-3 shrink-0" />
                         <span>{badgeText}</span>
                       </span>
                     )}
@@ -98,8 +144,22 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             </div>
 
             {/* Body */}
-            <div className="p-6 space-y-5">
-              <p className="text-sm leading-relaxed text-muted whitespace-pre-line">
+            <div className="p-5 sm:p-6 space-y-5">
+              {isScreenshot && (
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-line bg-surface-2">
+                  <Image
+                    src={imageUrl}
+                    alt={`${project.title} screenshot`}
+                    fill
+                    sizes="(max-width: 640px) 92vw, 560px"
+                    className="object-cover object-top"
+                    unoptimized
+                    onError={() => setImgError(true)}
+                  />
+                </div>
+              )}
+
+              <p className="text-sm leading-relaxed text-muted whitespace-pre-line break-words">
                 {project.description}
               </p>
 
@@ -125,24 +185,24 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
 
               {/* Footer Actions */}
               <div className="pt-3 flex flex-wrap items-center gap-2.5 border-t border-line">
-                {project.project_url && (
+                {isValidHttpUrl(project.project_url) && (
                   <a
                     href={project.project_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-accent hover:opacity-90 px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition-all"
+                    className="inline-flex items-center justify-center gap-2 min-h-11 rounded-xl bg-[#A43F1B] hover:bg-[#8A3314] px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition-all"
                   >
                     <span>Visit Live Product</span>
                     <ArrowUpRight className="size-4" />
                   </a>
                 )}
 
-                {project.repository_url && (
+                {isValidHttpUrl(project.repository_url) && (
                   <a
                     href={project.repository_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface-2 hover:border-accent/50 px-4 py-2.5 text-xs font-semibold text-text transition-colors"
+                    className="inline-flex items-center justify-center gap-2 min-h-11 rounded-xl border border-line bg-surface-2 hover:border-accent/50 px-4 py-2.5 text-xs sm:text-sm font-semibold text-text transition-colors"
                   >
                     <GitHubIcon className="size-4" />
                     <span>View Source</span>
@@ -153,7 +213,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="ml-auto rounded-xl px-3.5 py-2 text-xs font-medium text-muted hover:text-text hover:bg-surface-2 transition-colors cursor-pointer"
+                  className="ml-auto min-h-11 rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-muted hover:text-text hover:bg-surface-2 transition-colors cursor-pointer"
                 >
                   Close
                 </button>

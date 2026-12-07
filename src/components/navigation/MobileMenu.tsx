@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { X, Briefcase, Layers, Target, Mail } from 'lucide-react';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
@@ -21,6 +21,15 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
   isOpen,
   onClose,
 }) => {
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const navItems = [
@@ -58,7 +67,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
             onClick={onClose}
             className="group inline-flex items-center gap-2.5"
           >
-            <span className="grid size-9 place-items-center rounded-xl bg-accent text-white shadow-xs">
+            <span className="grid size-9 place-items-center rounded-xl bg-[#A43F1B] text-white shadow-xs">
               <ZahidLogo className="size-5 fill-current" />
             </span>
             <div className="flex flex-col text-left">
@@ -75,7 +84,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close menu"
-            className="btn btn-secondary grid size-9 place-items-center rounded-full"
+            className="btn btn-secondary grid size-11 place-items-center rounded-full"
           >
             <X className="size-4.5" />
           </button>

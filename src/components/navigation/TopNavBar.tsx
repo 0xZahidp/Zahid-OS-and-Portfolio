@@ -53,7 +53,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
           }}
           className="flex items-center gap-2.5 text-text hover:text-accent transition-colors group cursor-pointer"
         >
-          <div className="size-8 rounded-lg bg-accent grid place-items-center shadow-xs text-white group-hover:scale-105 transition-transform">
+          <div className="size-8 rounded-lg bg-[#A43F1B] grid place-items-center shadow-xs text-white group-hover:scale-105 transition-transform">
             <ZahidLogo className="size-4.5" />
           </div>
           <span className="font-bold tracking-tight text-base text-text group-hover:text-accent transition-colors">
@@ -93,7 +93,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
           </button>
 
           {/* Theme Toggle */}
-          <ThemeToggle className="btn btn-secondary size-9 grid place-items-center rounded-xl" />
+          <ThemeToggle className="btn btn-secondary size-11 sm:size-9 grid place-items-center rounded-xl" />
 
           {/* Primary "Get in touch" Button */}
           <div className="hidden sm:block">
@@ -111,9 +111,9 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
               type="button"
               onClick={onOpenMobileMenu}
               aria-label="Open navigation menu"
-              className="md:hidden grid size-9 place-items-center rounded-xl border border-line bg-surface-2 text-text hover:bg-surface-3 transition-colors cursor-pointer"
+              className="md:hidden grid size-11 place-items-center rounded-xl border border-line bg-surface-2 text-text hover:bg-surface-3 transition-colors cursor-pointer"
             >
-              <Menu className="size-4.5" />
+              <Menu className="size-5" />
             </button>
           )}
         </div>

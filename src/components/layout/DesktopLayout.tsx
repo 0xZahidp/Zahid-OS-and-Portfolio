@@ -73,11 +73,11 @@ export const DesktopLayout: React.FC<DesktopLayoutProps> = ({
         {/* Selected Work (First) */}
         <ProjectsSection />
 
+        {/* What I Build (Bento 04 inspired, right after Selected Work) */}
+        <SkillsSection />
+
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
-          <div className="space-y-10">
-            <AboutSection />
-            <SkillsSection />
-          </div>
+          <AboutSection />
           <ExperienceSection />
         </div>
 

@@ -16,7 +16,6 @@ import {
   LinkedInIcon,
   TelegramIcon,
 } from '@/components/ui/Icons';
-import { PremiumFlipButton } from '@/components/ui/PremiumFlipButton';
 
 export const ContactSection: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -125,22 +124,25 @@ export const ContactSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Primary Contact Actions */}
-        <div className="flex flex-wrap items-center gap-3 pt-1">
-          <PremiumFlipButton
-            textOne="Send a message"
-            textTwo="Let's build →"
-            onClick={() => setIsModalOpen(true)}
-            size="md"
-          />
-
+        {/* Most Prominent Contact Link: Direct Email Address + Secondary Message Modal */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
           <a
             href="mailto:hello@zahidp.com"
-            className="btn btn-secondary h-10 px-4 rounded-xl text-xs sm:text-sm font-semibold text-text gap-2 hover:border-accent/40 cursor-pointer"
+            className="group inline-flex items-center gap-2.5 min-h-12 text-xl sm:text-2xl font-bold tracking-tight text-accent hover:underline underline-offset-4 break-all transition-colors"
           >
-            <Mail className="size-4 text-accent" />
+            <Mail className="size-5 sm:size-6 shrink-0 text-accent" />
             <span>hello@zahidp.com</span>
+            <ArrowUpRight className="size-5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
+
+          <button
+            type="button"
+            onClick={() => setIsModalOpen(true)}
+            className="inline-flex items-center justify-center gap-2 min-h-11 px-5 rounded-xl bg-[#A43F1B] hover:bg-[#8A3314] active:scale-[0.98] text-white text-sm font-semibold shadow-xs border border-transparent dark:border-white/15 transition-all cursor-pointer shrink-0 self-start sm:self-auto"
+          >
+            <Send className="size-4" />
+            <span>Send a message</span>
+          </button>
         </div>
 
         {/* Social Links Row */}
@@ -194,7 +196,8 @@ export const ContactSection: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="btn btn-secondary size-8 grid place-items-center rounded-lg text-muted hover:text-text cursor-pointer"
+                aria-label="Close direct message modal"
+                className="btn btn-secondary size-10 grid place-items-center rounded-lg text-muted hover:text-text cursor-pointer"
               >
                 <X className="size-4" />
               </button>
@@ -269,14 +272,14 @@ export const ContactSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="btn btn-secondary h-9 px-4 rounded-xl text-xs font-medium cursor-pointer"
+                  className="btn btn-secondary min-h-10 px-4 rounded-xl text-xs sm:text-sm font-medium cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="btn btn-primary h-9 px-4.5 rounded-xl text-xs font-semibold gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center justify-center min-h-10 px-4.5 rounded-xl bg-[#A43F1B] hover:bg-[#8A3314] text-white text-xs sm:text-sm font-semibold gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
                 >
                   {isSubmitting ? (
                     <Loader2 className="size-3.5 animate-spin" />
