@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
+import dynamic from 'next/dynamic';
 import { AnimatePresence, motion } from 'framer-motion';
 import { usePortfolio } from '@/context/PortfolioContext';
 import { AdminSidebar, AdminTab } from '@/components/admin/AdminSidebar';
@@ -11,26 +12,26 @@ import { AdminLogin } from '@/components/admin/AdminLogin';
 import { Loader2 } from 'lucide-react';
 import { InboxProvider } from '@/context/InboxContext';
 
-// Tabs
-import { ProfileTab } from '@/components/admin/tabs/ProfileTab';
-import { BioTab } from '@/components/admin/tabs/BioTab';
-import { GitHubTab } from '@/components/admin/tabs/GitHubTab';
-import { ExperienceTab } from '@/components/admin/tabs/ExperienceTab';
-import { ProjectsTab } from '@/components/admin/tabs/ProjectsTab';
-import { SkillsTab } from '@/components/admin/tabs/SkillsTab';
-import { FactsTab } from '@/components/admin/tabs/FactsTab';
-import { SocialsTab } from '@/components/admin/tabs/SocialsTab';
-import { PeopleTab } from '@/components/admin/tabs/PeopleTab';
-import { LibraryTab } from '@/components/admin/tabs/LibraryTab';
-import { ZahidOsTab } from '@/components/admin/tabs/ZahidOsTab';
-import { SupabaseTab } from '@/components/admin/tabs/SupabaseTab';
-import { SettingsTab } from '@/components/admin/tabs/SettingsTab';
-import { InboxTab } from '@/components/admin/tabs/InboxTab';
-import { BackupsTab } from '@/components/admin/tabs/BackupsTab';
-import { CareerTab } from '@/components/admin/tabs/CareerTab';
-import { LeadsTab } from '@/components/admin/tabs/LeadsTab';
-import { ClientsTab } from '@/components/admin/tabs/ClientsTab';
-import { HealthTab } from '@/components/admin/tabs/HealthTab';
+// Lazy-loaded Admin Tabs to keep initial bundle lean
+const ProfileTab = dynamic(() => import('@/components/admin/tabs/ProfileTab').then((m) => m.ProfileTab));
+const BioTab = dynamic(() => import('@/components/admin/tabs/BioTab').then((m) => m.BioTab));
+const GitHubTab = dynamic(() => import('@/components/admin/tabs/GitHubTab').then((m) => m.GitHubTab));
+const ExperienceTab = dynamic(() => import('@/components/admin/tabs/ExperienceTab').then((m) => m.ExperienceTab));
+const ProjectsTab = dynamic(() => import('@/components/admin/tabs/ProjectsTab').then((m) => m.ProjectsTab));
+const SkillsTab = dynamic(() => import('@/components/admin/tabs/SkillsTab').then((m) => m.SkillsTab));
+const FactsTab = dynamic(() => import('@/components/admin/tabs/FactsTab').then((m) => m.FactsTab));
+const SocialsTab = dynamic(() => import('@/components/admin/tabs/SocialsTab').then((m) => m.SocialsTab));
+const PeopleTab = dynamic(() => import('@/components/admin/tabs/PeopleTab').then((m) => m.PeopleTab));
+const LibraryTab = dynamic(() => import('@/components/admin/tabs/LibraryTab').then((m) => m.LibraryTab));
+const ZahidOsTab = dynamic(() => import('@/components/admin/tabs/ZahidOsTab').then((m) => m.ZahidOsTab));
+const SupabaseTab = dynamic(() => import('@/components/admin/tabs/SupabaseTab').then((m) => m.SupabaseTab));
+const SettingsTab = dynamic(() => import('@/components/admin/tabs/SettingsTab').then((m) => m.SettingsTab));
+const InboxTab = dynamic(() => import('@/components/admin/tabs/InboxTab').then((m) => m.InboxTab));
+const BackupsTab = dynamic(() => import('@/components/admin/tabs/BackupsTab').then((m) => m.BackupsTab));
+const CareerTab = dynamic(() => import('@/components/admin/tabs/CareerTab').then((m) => m.CareerTab));
+const LeadsTab = dynamic(() => import('@/components/admin/tabs/LeadsTab').then((m) => m.LeadsTab));
+const ClientsTab = dynamic(() => import('@/components/admin/tabs/ClientsTab').then((m) => m.ClientsTab));
+const HealthTab = dynamic(() => import('@/components/admin/tabs/HealthTab').then((m) => m.HealthTab));
 import { confirmModal } from '@/components/ui/ConfirmDialog';
 
 const TAB_META: Record<AdminTab, { title: string; description: string }> = {

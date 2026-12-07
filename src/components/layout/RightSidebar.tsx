@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { ShieldCheck, ArrowUpRight } from 'lucide-react';
+import Link from 'next/link';
+import { ShieldCheck, ArrowUpRight, Terminal, Headphones, Map } from 'lucide-react';
 import { usePortfolio } from '@/context/PortfolioContext';
 import { getPlatformIcon } from '@/components/ui/Icons';
 import { VisitorWeatherCard } from '@/components/ui/VisitorWeatherCard';
@@ -94,7 +95,52 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
         </div>
       )}
 
-      {/* 4. DMCA Protected Badge */}
+      {/* 4. Interactive Lab Card (Ecosystem Apps) */}
+      <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs space-y-3">
+        <div className="flex items-center justify-between">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">
+            Interactive Lab
+          </h3>
+          <span className="rounded-full bg-accent/10 px-2 py-0.5 text-[10px] font-mono font-semibold text-accent">
+            LIVE
+          </span>
+        </div>
+
+        <div className="space-y-1.5">
+          <Link
+            href="/os"
+            className="group flex items-center justify-between rounded-xl border border-transparent hover:border-line px-2.5 py-2 transition-all hover:bg-surface-2/60"
+          >
+            <span className="flex items-center gap-2.5 min-w-0">
+              <Terminal className="size-4 text-accent shrink-0" />
+              <span className="truncate text-xs font-medium text-text">Zahid OS</span>
+            </span>
+            <ArrowUpRight className="size-3.5 text-muted group-hover:text-accent transition-colors" />
+          </Link>
+          <Link
+            href="/focus"
+            className="group flex items-center justify-between rounded-xl border border-transparent hover:border-line px-2.5 py-2 transition-all hover:bg-surface-2/60"
+          >
+            <span className="flex items-center gap-2.5 min-w-0">
+              <Headphones className="size-4 text-accent shrink-0" />
+              <span className="truncate text-xs font-medium text-text">Focus Studio</span>
+            </span>
+            <ArrowUpRight className="size-3.5 text-muted group-hover:text-accent transition-colors" />
+          </Link>
+          <Link
+            href="/travel"
+            className="group flex items-center justify-between rounded-xl border border-transparent hover:border-line px-2.5 py-2 transition-all hover:bg-surface-2/60"
+          >
+            <span className="flex items-center gap-2.5 min-w-0">
+              <Map className="size-4 text-accent shrink-0" />
+              <span className="truncate text-xs font-medium text-text">Travel Explorer</span>
+            </span>
+            <ArrowUpRight className="size-3.5 text-muted group-hover:text-accent transition-colors" />
+          </Link>
+        </div>
+      </div>
+
+      {/* 5. DMCA Protected Badge */}
       <div className="flex items-center gap-2 text-[11px] text-muted px-1">
         <span className="inline-flex items-center gap-1.5 rounded-md bg-accent/10 px-2 py-1 font-semibold text-accent ring-1 ring-accent/20">
           <ShieldCheck className="size-3.5" />

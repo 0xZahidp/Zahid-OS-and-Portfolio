@@ -1,15 +1,17 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import { Layers, ArrowUpRight, Star } from 'lucide-react';
 import { Project } from '@/types/profile';
 import { usePortfolio } from '@/context/PortfolioContext';
 import { GitHubIcon } from '@/components/ui/Icons';
 import { cn } from '@/lib/utils';
+import { ProjectDetailModal } from './ProjectDetailModal';
 
 export const ProjectsSection: React.FC = () => {
   const { content, isLoading } = usePortfolio();
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const projectsData = content.projects || [];
 
   const renderProjectIcon = (project: Project) => {
@@ -74,19 +76,24 @@ export const ProjectsSection: React.FC = () => {
         /* Bento Grid with mixed card sizes */
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {projectsData.map((project, idx) => {
-            const link = project.project_url || project.repository_url || '#';
             const badgeText = project.highlightBadge || ((project as unknown as Record<string, unknown>).highlight_badge as string | undefined);
             // First item (e.g. Dhakaiya Bites) and 4th item span 2 columns in the bento layout
             const isFeatured = idx === 0 || (idx === 3 && projectsData.length > 3);
 
             return (
-              <a
+              <div
                 key={project.id || project.title}
-                href={link}
-                target="_blank"
-                rel="noopener noreferrer"
+                role="button"
+                tabIndex={0}
+                onClick={() => setSelectedProject(project)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedProject(project);
+                  }
+                }}
                 className={cn(
-                  'group rounded-2xl border border-line bg-surface p-5 sm:p-6 transition-all duration-200 hover:border-accent/60 hover:-translate-y-0.5 shadow-2xs hover:shadow-sm flex flex-col justify-between cursor-pointer',
+                  'group rounded-2xl border border-line bg-surface p-5 sm:p-6 transition-all duration-200 hover:border-accent/60 hover:-translate-y-0.5 shadow-2xs hover:shadow-sm flex flex-col justify-between cursor-pointer text-left focus:outline-hidden focus:ring-2 focus:ring-accent/40',
                   isFeatured ? 'sm:col-span-2 bg-gradient-to-br from-surface to-surface-2/40' : 'sm:col-span-1'
                 )}
               >
@@ -150,11 +157,18 @@ export const ProjectsSection: React.FC = () => {
                     )}
                   </div>
                 </div>
-              </a>
+              </div>
             );
           })}
         </div>
       )}
+
+      {/* Interactive Case Study Modal */}
+      <ProjectDetailModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+        renderProjectIcon={renderProjectIcon}
+      />
     </section>
   );
 };

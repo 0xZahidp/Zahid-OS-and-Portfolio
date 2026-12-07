@@ -2,7 +2,8 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { MapPin, Briefcase, ArrowDown } from 'lucide-react';
+import Link from 'next/link';
+import { MapPin, Briefcase, ArrowDown, TrendingUp, Sparkles, Code2, Terminal } from 'lucide-react';
 import { Profile } from '@/types/profile';
 import {
   GitHubIcon,
@@ -130,10 +131,46 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
         </div>
       </div>
 
-      {/* Actions Row: Two Buttons + Inline Social Icons */}
+      {/* Proof-of-Work Metrics Strip */}
+      <div className="mt-6 grid grid-cols-3 gap-2.5 sm:gap-3">
+        <div className="group rounded-2xl border border-line bg-surface-2/40 px-3.5 py-3 text-left transition-all hover:border-accent/40 hover:bg-surface-2/80">
+          <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted">
+            <TrendingUp className="size-3.5 text-accent shrink-0" />
+            <span className="truncate">Web3 Scale</span>
+          </div>
+          <p className="mt-1 font-mono text-base sm:text-lg font-bold tracking-tight text-text tabular-nums">
+            500K+
+          </p>
+          <p className="text-[11px] text-muted truncate">Users at NexGami</p>
+        </div>
+
+        <div className="group rounded-2xl border border-line bg-surface-2/40 px-3.5 py-3 text-left transition-all hover:border-accent/40 hover:bg-surface-2/80">
+          <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted">
+            <Sparkles className="size-3.5 text-accent shrink-0" />
+            <span className="truncate">Capital Raised</span>
+          </div>
+          <p className="mt-1 font-mono text-base sm:text-lg font-bold tracking-tight text-text tabular-nums">
+            $5M+
+          </p>
+          <p className="text-[11px] text-muted truncate">Ecosystem &amp; Growth</p>
+        </div>
+
+        <div className="group rounded-2xl border border-line bg-surface-2/40 px-3.5 py-3 text-left transition-all hover:border-accent/40 hover:bg-surface-2/80">
+          <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted">
+            <Code2 className="size-3.5 text-accent shrink-0" />
+            <span className="truncate">Builder Stack</span>
+          </div>
+          <p className="mt-1 font-mono text-base sm:text-lg font-bold tracking-tight text-text tabular-nums">
+            Full-Stack
+          </p>
+          <p className="text-[11px] text-muted truncate">Next.js · Web3 · AI</p>
+        </div>
+      </div>
+
+      {/* Actions Row: Two Buttons + Zahid OS + Inline Social Icons */}
       <div className="mt-7 flex flex-wrap items-center justify-between gap-4 pt-2">
-        {/* Buttons: "View work" and "Get in touch" */}
-        <div className="flex items-center gap-3">
+        {/* Buttons: "View work", "Get in touch", and "Zahid OS" */}
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
           <button
             type="button"
             onClick={handleScrollToWork}
@@ -149,6 +186,14 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
             onClick={handleContactAction}
             size="sm"
           />
+
+          <Link
+            href="/os"
+            className="inline-flex items-center gap-1.5 h-9 sm:h-10 px-3.5 rounded-xl border border-line bg-surface-2/50 hover:border-accent/50 hover:bg-surface-2 text-xs sm:text-sm font-medium text-text transition-all"
+          >
+            <Terminal className="size-3.5 text-accent" />
+            <span>Zahid OS</span>
+          </Link>
         </div>
 
         {/* Inline Social Icons (Telegram, GitHub, X, LinkedIn) */}

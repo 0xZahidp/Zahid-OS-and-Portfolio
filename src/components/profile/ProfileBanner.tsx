@@ -23,6 +23,21 @@ export const ProfileBanner: React.FC = () => {
 
       {/* Hairline Editorial Accent Line at Bottom */}
       <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
+
+      {/* Floating Micro-Status Pills */}
+      <div className="pointer-events-none absolute top-3 inset-x-3.5 flex items-center justify-between text-[11px] font-mono">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/80 backdrop-blur-md px-2.5 py-1 text-muted shadow-2xs">
+          <span className="size-1.5 rounded-full bg-accent animate-pulse" />
+          <span>zahidp.com</span>
+        </span>
+        <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/80 backdrop-blur-md px-2.5 py-1 text-muted shadow-2xs">
+          <span>Press</span>
+          <kbd className="rounded bg-surface-2 px-1.5 py-0.5 text-[10px] font-semibold text-text border border-line">
+            ⌘K
+          </kbd>
+          <span>to jump</span>
+        </span>
+      </div>
     </div>
   );
 };

@@ -1,8 +1,14 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import { usePortfolio } from '@/context/PortfolioContext';
 import { DesktopLayout } from '@/components/layout/DesktopLayout';
+
+const CommandPalette = dynamic(
+  () => import('@/components/ui/CommandPalette').then((m) => m.CommandPalette),
+  { ssr: false }
+);
 
 interface HomeClientProps {
   defaultSection?: string;
@@ -57,13 +63,16 @@ export const HomeClient: React.FC<HomeClientProps> = ({ defaultSection = 'profil
   };
 
   return (
-    <DesktopLayout
-      profile={content.profile}
-      activeSection={activeSection}
-      activeTab={activeTab}
-      onNavigate={handleNavigate}
-      onTabChange={setActiveTab}
-    />
+    <>
+      <DesktopLayout
+        profile={content.profile}
+        activeSection={activeSection}
+        activeTab={activeTab}
+        onNavigate={handleNavigate}
+        onTabChange={setActiveTab}
+      />
+      <CommandPalette onNavigate={handleNavigate} />
+    </>
   );
 };
 

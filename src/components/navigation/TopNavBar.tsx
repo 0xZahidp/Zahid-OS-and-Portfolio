@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Menu } from 'lucide-react';
+import { Menu, Search } from 'lucide-react';
 import { ZahidLogo } from '@/components/ui/ZahidLogo';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { PremiumFlipButton } from '@/components/ui/PremiumFlipButton';
@@ -78,8 +78,20 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
           ))}
         </nav>
 
-        {/* Right: Theme Toggle + "Get in touch" Button */}
+        {/* Right: Command Palette + Theme Toggle + "Get in touch" Button */}
         <div className="flex items-center gap-2.5">
+          {/* Command Palette Trigger */}
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event('open-command-palette'))}
+            aria-label="Open command palette (⌘K)"
+            title="Quick jump (⌘K)"
+            className="hidden sm:inline-flex items-center gap-1.5 h-9 px-2.5 rounded-xl border border-line bg-surface-2/60 hover:border-accent/50 hover:bg-surface-2 text-xs text-muted hover:text-text transition-colors cursor-pointer"
+          >
+            <Search className="size-3.5" />
+            <kbd className="font-mono text-[10px]">⌘K</kbd>
+          </button>
+
           {/* Theme Toggle */}
           <ThemeToggle className="btn btn-secondary size-9 grid place-items-center rounded-xl" />
 
