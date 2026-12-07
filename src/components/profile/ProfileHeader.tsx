@@ -59,7 +59,8 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
   const roles = (profile.roles && profile.roles.length > 0) ? profile.roles : defaultRoles;
 
   return (
-    <section className="pt-2 sm:pt-4">
+    <section className="grid items-center lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-14">
+      <div className="min-w-0">
       {/* Top Row: Small Squircle Avatar + Name & Availability Chip */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
@@ -97,7 +98,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
       </div>
 
       {/* Large Bold Headline (Current one-line bio as headline) */}
-      <h1 className="mt-6 text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-text leading-[1.25]">
+      <h1 className="mt-6 text-balance text-[clamp(2rem,5vw,3.8rem)] font-bold tracking-[-0.045em] text-text leading-[1.08]">
         {profile.headline}
       </h1>
 
@@ -108,7 +109,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
           {roles.map((role, idx) => (
             <React.Fragment key={idx}>
               {idx > 0 && <span className="text-muted/60">·</span>}
-              <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+              <span className="inline-flex items-center gap-1.5 flex-wrap">
                 <span>{role.title} at</span>
                 <a
                   href={role.company_url || '#'}
@@ -131,42 +132,6 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
         </div>
       </div>
 
-      {/* Proof-of-Work Metrics Strip */}
-      <div className="mt-6 grid grid-cols-3 gap-2.5 sm:gap-3">
-        <div className="group rounded-2xl border border-line bg-surface-2/40 px-3.5 py-3 text-left transition-all hover:border-accent/40 hover:bg-surface-2/80">
-          <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted">
-            <TrendingUp className="size-3.5 text-accent shrink-0" />
-            <span className="truncate">Web3 Scale</span>
-          </div>
-          <p className="mt-1 font-mono text-base sm:text-lg font-bold tracking-tight text-text tabular-nums">
-            500K+
-          </p>
-          <p className="text-[11px] text-muted truncate">Users at NexGami</p>
-        </div>
-
-        <div className="group rounded-2xl border border-line bg-surface-2/40 px-3.5 py-3 text-left transition-all hover:border-accent/40 hover:bg-surface-2/80">
-          <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted">
-            <Sparkles className="size-3.5 text-accent shrink-0" />
-            <span className="truncate">Capital Raised</span>
-          </div>
-          <p className="mt-1 font-mono text-base sm:text-lg font-bold tracking-tight text-text tabular-nums">
-            $5M+
-          </p>
-          <p className="text-[11px] text-muted truncate">Ecosystem &amp; Growth</p>
-        </div>
-
-        <div className="group rounded-2xl border border-line bg-surface-2/40 px-3.5 py-3 text-left transition-all hover:border-accent/40 hover:bg-surface-2/80">
-          <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted">
-            <Code2 className="size-3.5 text-accent shrink-0" />
-            <span className="truncate">Builder Stack</span>
-          </div>
-          <p className="mt-1 font-mono text-base sm:text-lg font-bold tracking-tight text-text tabular-nums">
-            Full-Stack
-          </p>
-          <p className="text-[11px] text-muted truncate">Next.js · Web3 · AI</p>
-        </div>
-      </div>
-
       {/* Actions Row: Two Buttons + Zahid OS + Inline Social Icons */}
       <div className="mt-7 flex flex-wrap items-center justify-between gap-4 pt-2">
         {/* Buttons: "View work", "Get in touch", and "Zahid OS" */}
@@ -174,7 +139,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
           <button
             type="button"
             onClick={handleScrollToWork}
-            className="btn btn-secondary h-9 sm:h-10 px-4 rounded-xl text-xs sm:text-sm font-semibold gap-1.5 cursor-pointer"
+            className="inline-flex items-center bg-[#a43f1b] text-white min-h-11 px-4 rounded-xl text-xs sm:text-sm font-semibold gap-1.5 cursor-pointer"
           >
             <span>View work</span>
             <ArrowDown className="size-3.5" />
@@ -189,7 +154,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
 
           <Link
             href="/os"
-            className="inline-flex items-center gap-1.5 h-9 sm:h-10 px-3.5 rounded-xl border border-line bg-surface-2/50 hover:border-accent/50 hover:bg-surface-2 text-xs sm:text-sm font-medium text-text transition-all"
+            className="inline-flex items-center gap-1.5 min-h-11 px-3.5 rounded-xl border border-line bg-surface-2/50 hover:border-accent/50 hover:bg-surface-2 text-xs sm:text-sm font-medium text-text transition-all"
           >
             <Terminal className="size-3.5 text-accent" />
             <span>Zahid OS</span>
@@ -197,7 +162,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
         </div>
 
         {/* Inline Social Icons (Telegram, GitHub, X, LinkedIn) */}
-        <div className="flex items-center gap-2 text-muted">
+        <div className="hidden xl:flex items-center gap-2 text-muted">
           <a
             href="https://t.me/0xZahidP"
             target="_blank"
@@ -236,6 +201,43 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
           </a>
         </div>
       </div>
+      </div>
+      {/* Proof-of-Work Metrics Strip */}
+      <div className="mt-6 grid grid-cols-3 divide-x divide-white/20 rounded-2xl bg-[#193c34] text-[#fff9ee] p-3 sm:p-5 lg:mt-0 lg:grid-cols-1 lg:divide-x-0 lg:divide-y lg:px-7">
+        <div className="min-w-0 px-2 py-2 lg:px-0 lg:py-4">
+          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#d1ded4]">
+            <TrendingUp className="hidden sm:block size-3.5 text-[#edbd86] shrink-0" />
+            <span className="break-words">Web3 Scale</span>
+          </div>
+          <p className="mt-1 font-mono text-base sm:text-2xl font-bold tracking-tight  tabular-nums">
+            500K+
+          </p>
+          <p className="text-[11px] text-[#d1ded4] break-words">Users at NexGami</p>
+        </div>
+
+        <div className="min-w-0 px-2 py-2 lg:px-0 lg:py-4">
+          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#d1ded4]">
+            <Sparkles className="hidden sm:block size-3.5 text-[#edbd86] shrink-0" />
+            <span className="break-words">Capital Raised</span>
+          </div>
+          <p className="mt-1 font-mono text-base sm:text-2xl font-bold tracking-tight  tabular-nums">
+            $5M+
+          </p>
+          <p className="text-[11px] text-[#d1ded4] break-words">Ecosystem &amp; Growth</p>
+        </div>
+
+        <div className="min-w-0 px-2 py-2 lg:px-0 lg:py-4">
+          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#d1ded4]">
+            <Code2 className="hidden sm:block size-3.5 text-[#edbd86] shrink-0" />
+            <span className="break-words">Builder Stack</span>
+          </div>
+          <p className="mt-1 font-mono text-base sm:text-2xl font-bold tracking-tight  tabular-nums">
+            Full-Stack
+          </p>
+          <p className="text-[11px] text-[#d1ded4] break-words">Next.js · Web3 · AI</p>
+        </div>
+      </div>
+
     </section>
   );
 };

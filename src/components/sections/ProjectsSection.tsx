@@ -51,7 +51,7 @@ export const ProjectsSection: React.FC = () => {
           <Layers className="size-5 text-accent" />
           <h2
             id="work-heading"
-            className="text-xl font-bold tracking-tight text-text"
+            className="text-2xl sm:text-3xl font-bold tracking-tight text-text"
           >
             Selected Work
           </h2>
@@ -73,13 +73,10 @@ export const ProjectsSection: React.FC = () => {
           <p className="text-sm font-medium text-text">Projects coming soon.</p>
         </div>
       ) : (
-        /* Bento Grid with mixed card sizes */
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        /* Projects follow the portfolio display order. */
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
           {projectsData.map((project, idx) => {
             const badgeText = project.highlightBadge || ((project as unknown as Record<string, unknown>).highlight_badge as string | undefined);
-            // First item (e.g. Dhakaiya Bites) and 4th item span 2 columns in the bento layout
-            const isFeatured = idx === 0 || (idx === 3 && projectsData.length > 3);
-
             return (
               <div
                 key={project.id || project.title}
@@ -94,7 +91,7 @@ export const ProjectsSection: React.FC = () => {
                 }}
                 className={cn(
                   'group rounded-2xl border border-line bg-surface p-5 sm:p-6 transition-all duration-200 hover:border-accent/60 hover:-translate-y-0.5 shadow-2xs hover:shadow-sm flex flex-col justify-between cursor-pointer text-left focus:outline-hidden focus:ring-2 focus:ring-accent/40',
-                  isFeatured ? 'sm:col-span-2 bg-gradient-to-br from-surface to-surface-2/40' : 'sm:col-span-1'
+                  idx === 0 && 'border-t-2 border-t-accent'
                 )}
               >
                 <div>
@@ -118,7 +115,7 @@ export const ProjectsSection: React.FC = () => {
                   <h3 className="text-base sm:text-lg font-bold tracking-tight text-text group-hover:text-accent transition-colors">
                     {project.title}
                   </h3>
-                  <p className="mt-1.5 text-xs sm:text-sm text-muted leading-relaxed line-clamp-2 sm:line-clamp-3">
+                  <p className="mt-1.5 text-sm text-muted leading-relaxed line-clamp-3 sm:line-clamp-3">
                     {project.description}
                   </p>
                 </div>

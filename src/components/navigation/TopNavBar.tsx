@@ -43,7 +43,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
 
   return (
     <header className="sticky top-0 z-40 w-full h-16 border-b border-line bg-surface/90 backdrop-blur-md transition-colors select-none">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-4">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 h-full flex items-center justify-between gap-4">
         {/* Left: Brand Logo & 0xZahidP */}
         <a
           href="#"

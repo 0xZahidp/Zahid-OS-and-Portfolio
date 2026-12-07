@@ -63,8 +63,7 @@ export const DesktopLayout: React.FC<DesktopLayoutProps> = ({
         onClose={() => setIsMobileMenuOpen(false)}
       />
 
-      {/* 2. One Centered Column (max-w-3xl mx-auto px-4 sm:px-6 py-10 space-y-12) */}
-      <main className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-10 space-y-12">
+      <main className="flex-1 w-full max-w-6xl mx-auto px-5 sm:px-8 py-7 sm:py-12 space-y-12 lg:space-y-20">
         {/* Hero Section */}
         <ProfileHeader
           profile={profile || content.profile}
@@ -74,14 +73,13 @@ export const DesktopLayout: React.FC<DesktopLayoutProps> = ({
         {/* Selected Work (First) */}
         <ProjectsSection />
 
-        {/* About + Working Style + Languages */}
-        <AboutSection />
-
-        {/* Experience (with collapsed Web3 block) */}
-        <ExperienceSection />
-
-        {/* Skills (Shown once, grouped into 4 categories) */}
-        <SkillsSection />
+        <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
+          <div className="space-y-10">
+            <AboutSection />
+            <SkillsSection />
+          </div>
+          <ExperienceSection />
+        </div>
 
         {/* Connect (Full-width original CTA + message + links) */}
         <ContactSection />
