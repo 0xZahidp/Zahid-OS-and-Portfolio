@@ -42,6 +42,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
   onToggleMobileMenu,
 }) => {
   const { signOut } = useAdminAuth();
+  const showPortfolioActions = activeTab !== 'calendar';
 
   return (
     <header className="sticky top-0 z-20 h-14 sm:h-16 border-b border-line bg-surface/90 backdrop-blur-md px-3 sm:px-6 flex items-center justify-between gap-2.5 sm:gap-4 select-none">
@@ -70,7 +71,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
               {tabTitle}
             </h1>
             <span className="hidden xl:inline text-xs text-ink-3 truncate">· {tabDescription}</span>
-            {isDirty && (
+            {showPortfolioActions && isDirty && (
               <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20 shrink-0">
                 <span className="size-1.5 rounded-full bg-amber-500 animate-pulse" />
                 <span className="hidden sm:inline">Unsaved</span>
@@ -83,6 +84,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
       {/* Right: Actions */}
       <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         {/* Toggle Split / Fullscreen Live Preview */}
+        {showPortfolioActions && <>
         <button
           type="button"
           onClick={onTogglePreview}
@@ -109,6 +111,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
           <Download className="size-3.5" />
           <span>Backup</span>
         </button>
+        </>}
 
         {/* Sound Toggle */}
         <SoundToggle className="btn btn-secondary size-8 sm:size-8.5 grid place-items-center rounded-xl cursor-pointer" />
@@ -117,6 +120,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
         <ThemeToggle className="btn btn-secondary size-8 sm:size-8.5 grid place-items-center rounded-xl cursor-pointer" />
 
         {/* Reset Button (Hidden on small screens) */}
+        {showPortfolioActions && (
         <button
           type="button"
           onClick={onReset}
@@ -125,6 +129,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
         >
           <RotateCcw className="size-3.5" />
         </button>
+        )}
 
         {/* Sign Out Button (Hidden on small screens, accessible in drawer) */}
         <button
@@ -137,7 +142,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
         </button>
 
         {/* Primary Save Changes Button (Hidden on Career and Health tabs which have dedicated auto-saving) */}
-        {activeTab !== 'career' && activeTab !== 'health' && (
+        {showPortfolioActions && activeTab !== 'career' && activeTab !== 'health' && (
           <button
             type="button"
             onClick={onSave}

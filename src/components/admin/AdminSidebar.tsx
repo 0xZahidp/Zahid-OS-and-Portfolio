@@ -27,6 +27,7 @@ import {
   ChevronLeft,
   ChevronRight,
   HeartPulse,
+  CalendarDays,
   Radar,
   ShieldCheck,
 } from 'lucide-react';
@@ -51,6 +52,7 @@ export type AdminTab =
   | 'leads'
   | 'clients'
   | 'health'
+  | 'calendar'
   | 'inbox'
   | 'supabase'
   | 'settings'
@@ -163,6 +165,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
     {
       label: 'PRIVATE & CAREER CRM',
       items: [
+        { id: 'calendar', label: 'Calendar', icon: CalendarDays },
         {
           id: 'career' as AdminTab,
           label: 'Career & Pipeline',
@@ -311,7 +314,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
     }
   };
 
-  const isCareerTab = activeTab === 'career';
+  const showPortfolioSave = activeTab !== 'career' && activeTab !== 'calendar';
 
   // Desktop Rail Body (72px)
   const renderRailBody = () => (
@@ -408,7 +411,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
       {/* Bottom Rail Actions */}
       <div className="p-2 border-t border-line flex flex-col items-center gap-2 shrink-0 bg-surface">
         {/* Hide Save button if career tab is active */}
-        {!isCareerTab && (
+        {showPortfolioSave && (
           <div className="relative group">
             <button
               type="button"
@@ -596,7 +599,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
       {/* Quick Action Footer */}
       <div className="p-3 border-t border-line space-y-2 bg-surface shrink-0">
         {/* Hide global save section if Career tab is active */}
-        {!isCareerTab && (
+        {showPortfolioSave && (
           <>
             {/* Unsaved changes status */}
             <div className="flex items-center justify-between px-1 text-[11px] text-ink-3">

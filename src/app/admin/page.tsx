@@ -31,6 +31,7 @@ const BackupsTab = dynamic(() => import('@/components/admin/tabs/BackupsTab').th
 const CareerTab = dynamic(() => import('@/components/admin/tabs/CareerTab').then((m) => m.CareerTab));
 const LeadsTab = dynamic(() => import('@/components/admin/tabs/LeadsTab').then((m) => m.LeadsTab));
 const ClientsTab = dynamic(() => import('@/components/admin/tabs/ClientsTab').then((m) => m.ClientsTab));
+const CalendarTab = dynamic(() => import('@/components/admin/tabs/CalendarTab').then((m) => m.CalendarTab));
 const HealthTab = dynamic(() => import('@/components/admin/tabs/HealthTab').then((m) => m.HealthTab));
 import { confirmModal } from '@/components/ui/ConfirmDialog';
 
@@ -50,6 +51,10 @@ const TAB_META: Record<AdminTab, { title: string; description: string }> = {
   clients: {
     title: 'Client Projects & Infrastructure Vault',
     description: 'Unified tracker for client projects, domains, registrars, hosting, databases, Git repos, and 2FA-gated encrypted credentials.',
+  },
+  calendar: {
+    title: 'Calendar',
+    description: 'Personal and office schedule',
   },
   health: {
     title: 'Personal Health Records & Emergency',
@@ -133,6 +138,7 @@ const VALID_ADMIN_TABS: AdminTab[] = [
   'leads',
   'clients',
   'health',
+  'calendar',
   'inbox',
   'supabase',
   'settings',
@@ -276,14 +282,14 @@ function AdminDashboardInner() {
   // Keyboard shortcut Ctrl+S or Cmd+S
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+      if (activeTab !== 'calendar' && (e.ctrlKey || e.metaKey) && e.key === 's') {
         e.preventDefault();
         handleSave();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [handleSave]);
+  }, [activeTab, handleSave]);
 
   const currentMeta = TAB_META[activeTab] || {
     title: 'Settings',
@@ -324,6 +330,8 @@ function AdminDashboardInner() {
         return <ClientsTab />;
       case 'health':
         return <HealthTab />;
+      case 'calendar':
+        return <CalendarTab key={user?.id} />;
       case 'supabase':
         return <SupabaseTab />;
       case 'settings':
@@ -434,7 +442,7 @@ function AdminDashboardInner() {
             {/* Form Editor Column */}
             <main
               className={`flex-1 overflow-y-auto w-full min-w-0 ${
-                activeTab === 'career' || activeTab === 'leads' || activeTab === 'health' || activeTab === 'inbox'
+                activeTab === 'career' || activeTab === 'leads' || activeTab === 'health' || activeTab === 'inbox' || activeTab === 'calendar'
                   ? 'p-0 max-w-none'
                   : 'p-3.5 sm:p-6 lg:p-8 max-w-5xl mx-auto'
               }`}
@@ -453,7 +461,7 @@ function AdminDashboardInner() {
             </main>
 
             {/* Optional Side-by-Side Live Preview Pane */}
-            {showPreview && (
+            {showPreview && activeTab !== 'calendar' && (
               <LivePreviewPane onClose={() => setShowPreview(false)} />
             )}
           </div>

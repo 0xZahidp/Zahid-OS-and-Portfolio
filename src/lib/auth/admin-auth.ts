@@ -75,7 +75,7 @@ function isAllowedOrigin(req: NextRequest): boolean {
 
   const originHeader = req.headers.get('origin');
   const refererHeader = req.headers.get('referer');
-  const candidate = originHeader || (refererHeader ? new URL(refererHeader).origin : null);
+  const candidate = originHeader || refererHeader;
 
   if (!candidate) {
     // Missing origin on state-modifying request
@@ -124,17 +124,25 @@ export async function requireAdmin(req: NextRequest): Promise<NextResponse | nul
     return null; // Authorized for local development preview
   }
 
+  const result = await verifyAdmin(req);
+  return 'status' in result ? new NextResponse(null, { status: result.status }) : null;
+}
+
+export async function verifyAdmin(
+  req: NextRequest,
+  strict = false
+): Promise<{ ownerId: string; verifiedEmail: string | null } | { status: number }> {
   const adminUserId = process.env.ADMIN_USER_ID;
 
   // Fail closed: if ADMIN_USER_ID is not configured, reject everything
   if (!adminUserId || !adminUserId.trim()) {
-    return new NextResponse(null, { status: 403 });
+    return { status: 403 };
   }
 
   // Extract access token
   const token = extractToken(req);
   if (!token) {
-    return new NextResponse(null, { status: 401 });
+    return { status: 401 };
   }
 
   // Cryptographically verify token server-side with Supabase Auth
@@ -143,30 +151,30 @@ export async function requireAdmin(req: NextRequest): Promise<NextResponse | nul
     const { data, error } = await supabase.auth.getUser(token);
 
     if (error || !data?.user) {
-      return new NextResponse(null, { status: 401 });
+      return { status: 401 };
     }
 
     // Require user.id === ADMIN_USER_ID
     if (data.user.id !== adminUserId.trim()) {
-      return new NextResponse(null, { status: 403 });
+      return { status: 403 };
     }
 
     // Require MFA (aal2)
     const payload = parseJwtPayload(token);
-    const aal = payload?.aal || (data.user.app_metadata as Record<string, unknown> | undefined)?.aal;
-    if (aal !== 'aal2') {
-      return new NextResponse(null, { status: 403 });
+    const aal = strict ? payload?.aal : payload?.aal || data.user.app_metadata?.aal;
+    if (aal !== 'aal2' || (strict && payload?.sub !== data.user.id)) {
+      return { status: 403 };
     }
 
     // CSRF check on mutating methods
     if (!isAllowedOrigin(req)) {
-      return new NextResponse(null, { status: 403 });
+      return { status: 403 };
     }
 
     // Authorized
-    return null;
+    return { ownerId: data.user.id, verifiedEmail: data.user.email_confirmed_at ? data.user.email ?? null : null };
   } catch {
-    return new NextResponse(null, { status: 401 });
+    return { status: 401 };
   }
 }
 

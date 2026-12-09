@@ -18,6 +18,10 @@ export async function middleware(req: NextRequest) {
 
   // Only apply default-deny to /api/ routes
   if (pathname.startsWith('/api')) {
+    // This exact worker route uses a dedicated scheduler credential in its handler.
+    if (req.method === 'POST' && pathname === '/api/admin/calendar/dispatch') {
+      return applyRobotsHeader(NextResponse.next());
+    }
     // If route is in explicit public allowlist, allow it through
     if (isPublicRoute(req.method, pathname)) {
       return applyRobotsHeader(NextResponse.next());
@@ -26,6 +30,9 @@ export async function middleware(req: NextRequest) {
     // Default deny: require verified admin authentication
     const authFailure = await requireAdmin(req);
     if (authFailure) {
+      if (pathname === '/api/admin/calendar' || pathname.startsWith('/api/admin/calendar/')) {
+        authFailure.headers.set('Cache-Control', 'private, no-store');
+      }
       return applyRobotsHeader(authFailure);
     }
   }
